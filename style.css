@@ -1,0 +1,211 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6f2;
+    color: #23392d;
+}
+
+.header {
+    background: #173f32;
+    color: white;
+    padding: 24px 8%;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-icon {
+    font-size: 32px;
+    color: #a8d5a2;
+}
+
+.brand h1 {
+    font-size: 21px;
+}
+
+.brand p {
+    color: #c4d8cb;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.container {
+    width: min(650px, 90%);
+    margin: 50px auto;
+}
+
+.intro {
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    color: #39805a;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.intro h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.intro > p:last-child {
+    color: #718077;
+    line-height: 1.6;
+}
+
+.calculator-card,
+.result-card {
+    background: white;
+    border: 1px solid #e1e9e1;
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px rgba(30, 60, 40, 0.04);
+}
+
+.form-section {
+    margin-bottom: 28px;
+}
+
+.form-section > label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+.nutrient-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.nutrient-option {
+    border: 1px solid #dce5dc;
+    border-radius: 10px;
+    padding: 16px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.nutrient-option:has(input:checked) {
+    border-color: #39805a;
+    background: #edf5ee;
+}
+
+.nutrient-symbol {
+    font-size: 26px;
+    font-weight: bold;
+    color: #276344;
+}
+
+select,
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dce5dc;
+    border-radius: 8px;
+    background: white;
+    font-size: 15px;
+    color: #23392d;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper input {
+    padding-right: 75px;
+}
+
+.input-wrapper span {
+    position: absolute;
+    right: 14px;
+    top: 15px;
+    color: #718077;
+    font-size: 13px;
+}
+
+.calculate-button {
+    width: 100%;
+    padding: 16px;
+    background: #246343;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.calculate-button:hover {
+    background: #194c32;
+}
+
+.result-card {
+    border-left: 4px solid #39805a;
+}
+
+.result-label {
+    color: #718077;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.result-card h2 {
+    font-size: 38px;
+    color: #246343;
+    margin: 15px 0;
+}
+
+.result-card h2 span {
+    font-size: 15px;
+}
+
+.result-divider {
+    height: 1px;
+    background: #e5ebe5;
+    margin: 22px 0;
+}
+
+.breakdown {
+    font-size: 14px;
+    color: #52675a;
+}
+
+footer {
+    text-align: center;
+    color: #89958c;
+    font-size: 12px;
+    padding: 20px;
+}
+
+@media (max-width: 480px) {
+    .intro h2 {
+        font-size: 24px;
+    }
+
+    .calculator-card,
+    .result-card {
+        padding: 20px;
+    }
+
+    .nutrient-options {
+        gap: 7px;
+    }
+}

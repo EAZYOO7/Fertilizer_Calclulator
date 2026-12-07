@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fertilizer Calculator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <span class="brand-icon">✳</span>
+            <div>
+                <h1>Fertilizer Calculator</h1>
+                <p>Agricultural nutrient application tool</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <p class="eyebrow">CROP NUTRITION</p>
+            <h2>Calculate fertilizer requirements</h2>
+            <p>
+                Select a nutrient, choose your fertilizer
+                and enter the required nutrient application rate.
+            </p>
+        </section>
+
+        <section class="calculator-card">
+
+            <form id="calculator-form">
+
+                <!-- NUTRIENT SELECTION -->
+
+                <div class="form-section">
+
+                    <label>01 — Select nutrient</label>
+
+                    <div class="nutrient-options">
+
+                        <label class="nutrient-option">
+                            <input
+                                type="radio"
+                                name="nutrient"
+                                value="N"
+                                checked
+                            >
+                            <span class="nutrient-symbol">N</span>
+                            <span>Nitrogen</span>
+                        </label>
+
+                        <label class="nutrient-option">
+                            <input
+                                type="radio"
+                                name="nutrient"
+                                value="P"
+                            >
+                            <span class="nutrient-symbol">P</span>
+                            <span>Phosphorus</span>
+                        </label>
+
+                        <label class="nutrient-option">
+                            <input
+                                type="radio"
+                                name="nutrient"
+                                value="K"
+                            >
+                            <span class="nutrient-symbol">K</span>
+                            <span>Potassium</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FERTILIZER SELECTION -->
+
+                <div class="form-section">
+
+                    <label for="fertilizer">
+                        02 — Select fertilizer
+                    </label>
+
+                    <select id="fertilizer" name="fertilizer" required>
+
+                        <option value="">Choose a fertilizer</option>
+
+                        <option value="Urea (46)">Urea (46)</option>
+                        <option value="LAN (28)">LAN (28)</option>
+                        <option value="2:3:2 (22)">2:3:2 (22)</option>
+                        <option value="3:2:1 (25)">3:2:1 (25)</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- MAIN NUTRIENT REQUIREMENT -->
+
+                <div class="form-section">
+
+                    <label id="requirement-label" for="requirement">
+                        03 — Nitrogen requirement
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <input
+                            type="number"
+                            id="requirement"
+                            name="nutrient_requirement"
+                            placeholder="e.g. 100"
+                            min="0"
+                            step="any"
+                            required
+                        >
+
+                        <span>kg/ha</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ADDITIONAL PHOSPHORUS REQUIREMENT -->
+
+                <div class="form-section" id="phosphorus-section" hidden>
+
+                    <label for="phosphorus-requirement">
+                        04 — Phosphorus requirement
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <input
+                            type="number"
+                            id="phosphorus-requirement"
+                            name="phosphorus_requirement"
+                            placeholder="e.g. 50"
+                            min="0"
+                            step="any"
+                        >
+
+                        <span>kg/ha</span>
+
+                    </div>
+
+                    <p class="field-help">
+                        Required to calculate the application rate
+                        of this compound fertilizer.
+                    </p>
+
+                </div>
+
+
+                <!-- SUBMIT BUTTON -->
+
+                <button type="submit" class="calculate-button">
+                    Check inputs
+                </button>
+
+                <p id="form-message" role="status" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- RESULT AREA -->
+
+        <section class="result-card">
+
+            <p class="eyebrow">CALCULATION RESULT</p>
+
+            <p class="result-label">
+                Your calculation results will appear here.
+            </p>
+
+            <h2>— <span>kg/ha</span></h2>
+
+            <div class="result-divider"></div>
+
+            <p class="result-label">Calculation breakdown</p>
+
+            <p class="breakdown">
+                The calculation engine will be connected in the next stage.
+            </p>
+
+        </section>
+
+
+        <footer>
+            <p>Fertilizer Calculator · Educational tool</p>
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // 1. Define the available fertilizers.
+
+        const fertilizerOptions = {
+
+            N: [
+                "Urea (46)",
+                "LAN (28)",
+                "2:3:2 (22)",
+                "3:2:1 (25)"
+            ],
+
+            P: [
+                "Superphosphate (50)",
+                "2:3:2 (22)",
+                "3:2:1 (25)"
+            ],
+
+            K: [
+                "KCl",
+                "2:3:2 (22)",
+                "3:2:1 (25)"
+            ]
+
+        };
+
+
+        // 2. Get references to the HTML elements.
+
+        const nutrientInputs = document.querySelectorAll(
+            'input[name="nutrient"]'
+        );
+
+        const fertilizerSelect = document.getElementById("fertilizer");
+
+        const requirementLabel = document.getElementById(
+            "requirement-label"
+        );
+
+        const phosphorusSection = document.getElementById(
+            "phosphorus-section"
+        );
+
+        const phosphorusInput = document.getElementById(
+            "phosphorus-requirement"
+        );
+
+        const form = document.getElementById("calculator-form");
+
+        const formMessage = document.getElementById("form-message");
+
+
+        // 3. Identify the selected nutrient.
+
+        function getSelectedNutrient() {
+
+            const selected = document.querySelector(
+                'input[name="nutrient"]:checked'
+            );
+
+            return selected.value;
+
+        }
+
+
+        // 4. Populate the fertilizer dropdown.
+
+        function updateFertilizers() {
+
+            const nutrient = getSelectedNutrient();
+
+            // Clear existing options.
+
+            fertilizerSelect.innerHTML = "";
+
+            // Add the placeholder.
+
+            const placeholder = document.createElement("option");
+
+            placeholder.value = "";
+            placeholder.textContent = "Choose a fertilizer";
+
+            fertilizerSelect.appendChild(placeholder);
+
+
+            // Add fertilizers available for the selected nutrient.
+
+            fertilizerOptions[nutrient].forEach(function(fertilizer) {
+
+                const option = document.createElement("option");
+
+                option.value = fertilizer;
+                option.textContent = fertilizer;
+
+                fertilizerSelect.appendChild(option);
+
+            });
+
+
+            // Update the requirement label.
+
+            updateRequirementLabel();
+
+            // Update the additional phosphorus field.
+
+            updatePhosphorusField();
+
+            // Clear old validation messages.
+
+            formMessage.textContent = "";
+
+        }
+
+
+        // 5. Update the main requirement label.
+
+        function updateRequirementLabel() {
+
+            const nutrient = getSelectedNutrient();
+
+            const nutrientNames = {
+
+                N: "Nitrogen",
+                P: "Phosphorus",
+                K: "Potassium"
+
+            };
+
+            requirementLabel.textContent =
+                "03 — " + nutrientNames[nutrient] + " requirement";
+
+        }
+
+
+        // 6. Show phosphorus requirement when necessary.
+
+        function updatePhosphorusField() {
+
+            const nutrient = getSelectedNutrient();
+
+            const fertilizer = fertilizerSelect.value;
+
+            const isCompound =
+                fertilizer === "2:3:2 (22)" ||
+                fertilizer === "3:2:1 (25)";
+
+            const needsPhosphorus =
+                isCompound && (nutrient === "N" || nutrient === "K");
+
+
+            phosphorusSection.hidden = !needsPhosphorus;
+
+            phosphorusInput.required = needsPhosphorus;
+
+            // Clear the value when the field is no longer needed.
+
+            if (!needsPhosphorus) {
+
+                phosphorusInput.value = "";
+
+            }
+
+        }
+
+
+        // 7. Listen for nutrient selection changes.
+
+        nutrientInputs.forEach(function(input) {
+
+            input.addEventListener("change", updateFertilizers);
+
+        });
+
+
+        // 8. Listen for fertilizer selection changes.
+
+        fertilizerSelect.addEventListener(
+            "change",
+            updatePhosphorusField
+        );
+
+
+        // 9. Validate the form.
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            if (!form.reportValidity()) {
+
+                return;
+
+            }
+
+            formMessage.textContent =
+                "Inputs are valid. The calculation engine is not connected yet.";
+
+        });
+
+
+        // 10. Initialise the interface.
+
+        updateFertilizers();
+
+    </script>
+
+</body>
+
+</html>
