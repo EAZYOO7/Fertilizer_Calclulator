@@ -5,6 +5,13 @@ from calculator import calculate_fertilizer
 
 app = Flask(__name__)
 
+def format_number(value):
+    """Format numbers to a maximum of two decimal places."""
+
+    return f"{value:.2f}".rstrip("0").rstrip(".")
+
+app.jinja_env.filters["number"] = format_number
+
 @app.route("/", methods=["GET", "POST"])
 def home():
 
